@@ -1467,6 +1467,177 @@ const questions = [
   }
 ];
 
+
+const PROFILE_AXES = [
+  {
+    key: "utility",
+    positiveCode: "U",
+    negativeCode: "P",
+    positiveLabel: "실용",
+    negativeLabel: "퍼포먼스",
+    description: "일상 활용과 쉬운 운영을 원하는지, 주행 성능과 기록 향상에 더 끌리는지 보여줍니다."
+  },
+  {
+    key: "surface",
+    positiveCode: "R",
+    negativeCode: "T",
+    positiveLabel: "로드",
+    negativeLabel: "터레인",
+    description: "잘 포장된 도로 중심인지, 그래블과 오프로드까지 넓히고 싶은지 나타냅니다."
+  },
+  {
+    key: "comfortStyle",
+    positiveCode: "C",
+    negativeCode: "A",
+    positiveLabel: "컴포트",
+    negativeLabel: "어택",
+    description: "편안함과 부담 완화를 우선하는지, 낮은 자세와 반응성을 즐기는지 나타냅니다."
+  },
+  {
+    key: "flexibility",
+    positiveCode: "M",
+    negativeCode: "E",
+    positiveLabel: "미니멀",
+    negativeLabel: "확장",
+    description: "간단하고 가볍게 운영할지, 액세서리·여행·업그레이드 확장성을 중시할지 보여줍니다."
+  }
+];
+
+const QUESTION_PROFILES = {
+  purpose: [
+    { utility: 2, surface: 1, comfortStyle: 1, flexibility: 1 },
+    { utility: -2, surface: 2, comfortStyle: -1, flexibility: -1 },
+    { utility: 1, surface: 1, comfortStyle: 2, flexibility: -1 },
+    { utility: 0, surface: -2, comfortStyle: 0, flexibility: -2 },
+    { utility: -1, surface: -2, comfortStyle: -1, flexibility: -1 },
+    { utility: 2, surface: 1, comfortStyle: 1, flexibility: 2 }
+  ],
+  terrain: [
+    { utility: -1, surface: 2, comfortStyle: -1, flexibility: 0 },
+    { utility: 1, surface: 1, comfortStyle: 1, flexibility: 0 },
+    { utility: 0, surface: -2, comfortStyle: 1, flexibility: -1 },
+    { utility: -1, surface: -2, comfortStyle: -1, flexibility: -1 }
+  ],
+  "speed-vs-comfort": [
+    { utility: 1, surface: 0, comfortStyle: 2, flexibility: 1 },
+    { utility: 1, surface: 0, comfortStyle: 1, flexibility: 0 },
+    { utility: 0, surface: 0, comfortStyle: 0, flexibility: 0 },
+    { utility: -1, surface: 1, comfortStyle: -1, flexibility: 0 },
+    { utility: -2, surface: 1, comfortStyle: -2, flexibility: 0 }
+  ],
+  distance: [
+    { utility: 1, surface: 0, comfortStyle: 0, flexibility: 1 },
+    { utility: 0, surface: 0, comfortStyle: 0, flexibility: 0 },
+    { utility: 0, surface: 0, comfortStyle: 1, flexibility: -1 },
+    { utility: 1, surface: 0, comfortStyle: 2, flexibility: -2 }
+  ],
+  posture: [
+    { utility: 1, surface: 0, comfortStyle: 2, flexibility: 1 },
+    { utility: 0, surface: 0, comfortStyle: 1, flexibility: 0 },
+    { utility: -1, surface: 0, comfortStyle: -1, flexibility: 0 },
+    { utility: -1, surface: 1, comfortStyle: -2, flexibility: 0 }
+  ],
+  cargo: [
+    { utility: 2, surface: 0, comfortStyle: 1, flexibility: -2 },
+    { utility: 1, surface: 0, comfortStyle: 0, flexibility: -1 },
+    { utility: -1, surface: 0, comfortStyle: -1, flexibility: 1 }
+  ],
+  storage: [
+    { utility: 2, surface: 1, comfortStyle: 1, flexibility: 2 },
+    { utility: 1, surface: 0, comfortStyle: 0, flexibility: 1 },
+    { utility: 0, surface: 0, comfortStyle: 0, flexibility: -1 }
+  ],
+  maintenance: [
+    { utility: 1, surface: 0, comfortStyle: 1, flexibility: 2 },
+    { utility: 0, surface: 0, comfortStyle: 0, flexibility: 0 },
+    { utility: -1, surface: 0, comfortStyle: -1, flexibility: -1 }
+  ],
+  confidence: [
+    { utility: 1, surface: -1, comfortStyle: 2, flexibility: 1 },
+    { utility: 0, surface: 0, comfortStyle: 1, flexibility: 0 },
+    { utility: -1, surface: 1, comfortStyle: -2, flexibility: 0 }
+  ],
+  "ride-feel": [
+    { utility: -2, surface: 1, comfortStyle: -2, flexibility: 0 },
+    { utility: -1, surface: 1, comfortStyle: -1, flexibility: 0 },
+    { utility: 0, surface: 0, comfortStyle: 0, flexibility: 0 },
+    { utility: 1, surface: -1, comfortStyle: 1, flexibility: 0 },
+    { utility: 1, surface: -2, comfortStyle: 2, flexibility: -1 }
+  ],
+  "riding-style": [
+    { utility: -2, surface: 2, comfortStyle: -2, flexibility: 0 },
+    { utility: 0, surface: 1, comfortStyle: 2, flexibility: -1 },
+    { utility: 2, surface: 0, comfortStyle: 1, flexibility: 1 },
+    { utility: 0, surface: -2, comfortStyle: 1, flexibility: -2 },
+    { utility: -1, surface: -2, comfortStyle: -2, flexibility: -1 }
+  ],
+  weather: [
+    { utility: 1, surface: -1, comfortStyle: 1, flexibility: -1 },
+    { utility: 0, surface: 0, comfortStyle: 1, flexibility: 0 },
+    { utility: -1, surface: 1, comfortStyle: 0, flexibility: 0 }
+  ],
+  "body-feedback": [
+    { utility: 1, surface: 0, comfortStyle: 2, flexibility: 1 },
+    { utility: 0, surface: 0, comfortStyle: 1, flexibility: 0 },
+    { utility: 0, surface: 0, comfortStyle: 0, flexibility: 0 },
+    { utility: -1, surface: 0, comfortStyle: -2, flexibility: 0 }
+  ],
+  budget: [
+    { utility: 1, surface: 0, comfortStyle: 0, flexibility: 1 },
+    { utility: 0, surface: 0, comfortStyle: 0, flexibility: 0 },
+    { utility: 0, surface: 0, comfortStyle: 0, flexibility: -1 },
+    { utility: -1, surface: 0, comfortStyle: -1, flexibility: -2 }
+  ],
+  "future-growth": [
+    { utility: 2, surface: 0, comfortStyle: 1, flexibility: 1 },
+    { utility: -1, surface: 1, comfortStyle: -1, flexibility: -1 },
+    { utility: 1, surface: 0, comfortStyle: 2, flexibility: -2 },
+    { utility: 0, surface: -2, comfortStyle: 0, flexibility: -2 },
+    { utility: -1, surface: -2, comfortStyle: -2, flexibility: -1 }
+  ],
+  "learning-curve": [
+    { utility: 1, surface: 0, comfortStyle: 2, flexibility: 1 },
+    { utility: 0, surface: 0, comfortStyle: 0, flexibility: 0 },
+    { utility: -1, surface: 0, comfortStyle: -1, flexibility: -1 }
+  ]
+};
+
+function calculateAxisPotentials() {
+  return PROFILE_AXES.reduce((accumulator, axis) => {
+    accumulator[axis.key] = questions.reduce((total, question) => {
+      const maxContribution = question.options.reduce((maxValue, _option, optionIndex) => {
+        const contribution = Math.abs(QUESTION_PROFILES[question.id]?.[optionIndex]?.[axis.key] ?? 0);
+        return Math.max(maxValue, contribution);
+      }, 0);
+
+      return total + maxContribution;
+    }, 0);
+
+    return accumulator;
+  }, {});
+}
+
+const AXIS_POTENTIALS = calculateAxisPotentials();
+
+const RIDER_TYPE_CATALOG = {
+  URCM: { name: "도심 밸런스 메이커", summary: "생활 이동과 포장도로 효율을 모두 챙기면서 편안하고 간단한 운영을 선호하는 타입입니다.", recommendationHint: "하이브리드, 엔듀런스 로드, 폴딩" },
+  URCE: { name: "실용 로드 투어러", summary: "로드 성향은 유지하되 짐 적재와 장거리 활용성까지 함께 챙기고 싶은 타입입니다.", recommendationHint: "엔듀런스 로드, 올로드, 그래블" },
+  URAM: { name: "출퇴근 스프린트 라이더", summary: "도심에서도 가볍고 빠른 반응을 즐기며 간결한 장비 구성을 선호하는 타입입니다.", recommendationHint: "피트니스 바이크, 경량 로드, 하이브리드" },
+  URAE: { name: "퍼포먼스 커뮤트 튜너", summary: "실사용도 하지만 세팅과 업그레이드를 통해 로드 퍼포먼스를 끌어올리고 싶은 타입입니다.", recommendationHint: "로드 레이스, 올로드, 고성능 하이브리드" },
+  UTCM: { name: "안정형 데일리 어드벤처러", summary: "편안하고 다루기 쉬운 차체로 거친 길도 무리 없이 넘어가고 싶은 타입입니다.", recommendationHint: "하이브리드, 입문 그래블, 하드테일 MTB" },
+  UTCE: { name: "생활형 바이크패킹 플래너", summary: "일상 활용과 여행 확장성을 모두 중시하며 짐 적재와 다양한 환경 대응을 선호하는 타입입니다.", recommendationHint: "그래블, 투어링 성향 올로드, 하이브리드" },
+  UTAM: { name: "터레인 입문 챌린저", summary: "거친 노면을 좋아하지만 운영은 최대한 직관적이고 간결하길 원하는 타입입니다.", recommendationHint: "하드테일 MTB, 입문 그래블" },
+  UTAE: { name: "올터레인 액션 빌더", summary: "험로 대응력과 장비 확장성을 함께 원하며 한 대로 다양한 모험을 키워가고 싶은 타입입니다.", recommendationHint: "그래블, 트레일 MTB, 바이크패킹 셋업" },
+  PRCM: { name: "엔듀런스 페이스 메이커", summary: "로드 효율을 좋아하지만 몸의 부담을 줄이며 오래 타는 쪽에 더 만족하는 타입입니다.", recommendationHint: "엔듀런스 로드, 올로드" },
+  PRCE: { name: "장거리 로드 투어 디렉터", summary: "포장도로 중심 장거리 라이딩과 여행 확장성을 동시에 즐기는 타입입니다.", recommendationHint: "엔듀런스 로드, 그래블, 카본 올로드" },
+  PRAM: { name: "로드 인터벌 헌터", summary: "빠른 반응과 기록 향상을 좋아하지만 운영은 비교적 심플하게 가져가고 싶은 타입입니다.", recommendationHint: "로드 레이스, 퍼포먼스 로드" },
+  PRAE: { name: "레이스 업그레이드 파일럿", summary: "속도와 공격적인 자세, 업그레이드 잠재력을 가장 크게 즐기는 전형적인 퍼포먼스 타입입니다.", recommendationHint: "로드 레이스, 에어로 로드" },
+  PTCM: { name: "모험형 장거리 탐험가", summary: "험한 길도 좋아하지만 몸의 여유와 안정감을 유지하며 오래 타는 성향의 타입입니다.", recommendationHint: "그래블, 트레일 성향 그래블, 서스펜션 하드테일" },
+  PTCE: { name: "그래블 투어 캡틴", summary: "다양한 지형, 장거리, 적재 확장성을 모두 즐기는 대표적인 어드벤처 타입입니다.", recommendationHint: "그래블, 바이크패킹 그래블, 트레일 MTB" },
+  PTAM: { name: "트레일 스피드 헌터", summary: "험로에서도 민첩함과 빠른 반응을 추구하며 날렵한 컨트롤을 즐기는 타입입니다.", recommendationHint: "퍼포먼스 그래블, 하드테일 MTB, 트레일 MTB" },
+  PTAE: { name: "익스트림 오프로드 파일럿", summary: "공격적인 라이딩과 오프로드 확장성을 모두 원하는 가장 역동적인 성향의 타입입니다.", recommendationHint: "트레일 MTB, 고성능 그래블, 풀서스 계열" }
+};
+
 const dom = {
   startButton: document.getElementById("start-button"),
   resetButton: document.getElementById("reset-button"),
@@ -1483,6 +1654,7 @@ const dom = {
   progressBar: document.getElementById("progress-bar"),
   selectionSummary: document.getElementById("selection-summary"),
   personaBadge: document.getElementById("persona-badge"),
+  typeBreakdown: document.getElementById("type-breakdown"),
   resultSummary: document.getElementById("result-summary"),
   topRecommendation: document.getElementById("top-recommendation"),
   resultList: document.getElementById("result-list"),
@@ -1496,7 +1668,7 @@ const dom = {
   datasetQuestionCount: document.getElementById("dataset-question-count")
 };
 
-const SAVED_RESULTS_KEY = "bike-match-saved-results-v1";
+const SAVED_RESULTS_KEY = "bike-match-saved-results-v2";
 
 const state = {
   currentQuestionIndex: -1,
@@ -1524,6 +1696,11 @@ function resetQuestionnaire() {
   dom.progressLabel.textContent = "시작 전";
   dom.progressBar.style.width = "0%";
   dom.selectionSummary.textContent = "아직 답변이 없습니다.";
+  dom.personaBadge.innerHTML = "";
+  dom.typeBreakdown.innerHTML = "";
+  dom.resultSummary.textContent = "";
+  dom.topRecommendation.innerHTML = "";
+  dom.resultList.innerHTML = "";
   dom.saveStatus.textContent = "";
 }
 
@@ -1591,6 +1768,18 @@ function buildSelectionSummary() {
   return latestSelections.join(" / ");
 }
 
+function clamp(value, min, max) {
+  return Math.min(Math.max(value, min), max);
+}
+
+function getNormalizedAxisScores(axisScores) {
+  return PROFILE_AXES.reduce((accumulator, axis) => {
+    const potential = AXIS_POTENTIALS[axis.key] || 1;
+    accumulator[axis.key] = clamp(axisScores[axis.key] / potential, -1, 1);
+    return accumulator;
+  }, {});
+}
+
 function aggregatePreferences() {
   const totals = {
     road: 0,
@@ -1610,29 +1799,48 @@ function aggregatePreferences() {
     budgetTarget: 2
   };
 
-  const personas = [];
+  const axisScores = PROFILE_AXES.reduce((accumulator, axis) => {
+    accumulator[axis.key] = 0;
+    return accumulator;
+  }, {});
 
   state.answers.forEach((optionIndex, questionIndex) => {
-    const option = questions[questionIndex].options[optionIndex];
+    if (optionIndex === undefined) {
+      return;
+    }
+
+    const question = questions[questionIndex];
+    const option = question.options[optionIndex];
     Object.entries(option.weights).forEach(([key, value]) => {
       totals[key] = (totals[key] ?? 0) + value;
     });
 
-    if (option.persona) {
-      personas.push(option.persona);
-    }
+    const profileWeights = QUESTION_PROFILES[question.id]?.[optionIndex] ?? {};
+    Object.entries(profileWeights).forEach(([key, value]) => {
+      axisScores[key] += value;
+    });
   });
 
-  return { totals, personas };
+  return { totals, axisScores };
 }
 
-function scoreBike(bike, preferenceTotals) {
+function scoreBike(bike, preferenceTotals, axisScores) {
   const traits = Object.keys(bike.traits);
   let score = 0;
 
   traits.forEach((trait) => {
     score += bike.traits[trait] * (preferenceTotals[trait] ?? 0);
   });
+
+  const normalizedAxes = getNormalizedAxisScores(axisScores);
+  score += normalizedAxes.utility * (bike.traits.commute * 2.4 + bike.traits.cargo * 1.8 + bike.traits.portability * 2 + bike.traits.maintenance * 1.8 + bike.traits.comfort * 1.2);
+  score -= normalizedAxes.utility * (bike.traits.speed * 2.1 + bike.traits.efficiency * 2.1 + bike.traits.posture * 1.4);
+  score += normalizedAxes.surface * (bike.traits.road * 2.3 + bike.traits.speed * 1.2 + bike.traits.efficiency * 1.3);
+  score -= normalizedAxes.surface * (bike.traits.gravel * 2.1 + bike.traits.trail * 2.3 + bike.traits.confidence * 1.1 + bike.traits.weather * 1.1);
+  score += normalizedAxes.comfortStyle * (bike.traits.comfort * 2.4 + bike.traits.distance * 1.6 + bike.traits.confidence * 1.3);
+  score -= normalizedAxes.comfortStyle * (bike.traits.speed * 1.5 + bike.traits.posture * 2.1 + bike.traits.efficiency * 1.1);
+  score += normalizedAxes.flexibility * (bike.traits.portability * 1.8 + bike.traits.maintenance * 1.6 + bike.traits.commute * 1.2);
+  score -= normalizedAxes.flexibility * (bike.traits.cargo * 1.6 + bike.traits.weather * 1.2 + bike.traits.gravel * 1.3 + bike.traits.distance * 1.1);
 
   const budgetGap = Math.abs(bike.priceBand - preferenceTotals.budgetTarget);
   score -= budgetGap * 6;
@@ -1666,31 +1874,86 @@ function explainMatch(bike, preferenceTotals) {
     .map((entry) => entry.label);
 }
 
-function buildPersonaLabel(personas, totals) {
-  const dominant = [...personas];
+function buildRiderTypeProfile(axisScores) {
+  const axisBreakdown = PROFILE_AXES.map((axis) => {
+    const normalized = clamp(axisScores[axis.key] / (AXIS_POTENTIALS[axis.key] || 1), -1, 1);
+    const positivePercent = Math.round(50 + normalized * 50);
+    const negativePercent = 100 - positivePercent;
+    const dominantPositive = normalized >= 0;
 
-  if (totals.portability >= 7) {
-    dominant.push("휴대성 최우선");
+    return {
+      ...axis,
+      normalized,
+      positivePercent,
+      negativePercent,
+      dominantCode: dominantPositive ? axis.positiveCode : axis.negativeCode,
+      dominantLabel: dominantPositive ? axis.positiveLabel : axis.negativeLabel,
+      dominantPercent: dominantPositive ? positivePercent : negativePercent
+    };
+  });
+
+  const typeCode = axisBreakdown.map((axis) => axis.dominantCode).join("");
+  const typeInfo = RIDER_TYPE_CATALOG[typeCode] ?? {
+    name: "균형형 라이딩 메이커",
+    summary: "특정 축이 한쪽으로 과도하게 치우치지 않아 폭넓은 자전거를 소화할 수 있는 타입입니다.",
+    recommendationHint: "하이브리드, 엔듀런스 로드, 그래블"
+  };
+
+  const axisSummary = axisBreakdown
+    .map((axis) => `${axis.positiveLabel} ${axis.positivePercent}% · ${axis.negativeLabel} ${axis.negativePercent}%`)
+    .join(" / ");
+
+  return {
+    ...typeInfo,
+    typeCode,
+    axisSummary,
+    axisBreakdown
+  };
+}
+
+function getMatchPercent(score, minScore, maxScore) {
+  if (maxScore === minScore) {
+    return 82;
   }
 
-  if (totals.gravel >= 8) {
-    dominant.push("모험 지향");
-  }
+  const normalized = clamp((score - minScore) / (maxScore - minScore), 0, 1);
+  return Math.round(58 + normalized * 41);
+}
 
-  if (totals.trail >= 8) {
-    dominant.push("험로 도전형");
-  }
+function renderTypeBreakdown(profile) {
+  dom.typeBreakdown.innerHTML = profile.axisBreakdown
+    .map((axis) => `
+      <article class="type-axis-card">
+        <div class="axis-header">
+          <strong>${axis.positiveCode}/${axis.negativeCode} 축</strong>
+          <span class="pill">${axis.dominantLabel} ${axis.dominantPercent}%</span>
+        </div>
+        <p class="muted">${axis.description}</p>
+        <div class="axis-balance">
+          <span>${axis.positiveLabel} ${axis.positivePercent}%</span>
+          <span>${axis.negativeLabel} ${axis.negativePercent}%</span>
+        </div>
+        <div class="axis-meter" aria-hidden="true">
+          <div class="axis-meter-fill" style="width:${axis.positivePercent}%"></div>
+        </div>
+      </article>
+    `)
+    .join("");
+}
 
-  if (totals.road >= 8 && totals.speed >= totals.comfort) {
-    dominant.push("퍼포먼스 로드형");
-  }
-
-  if (totals.distance >= 8 && totals.comfort >= totals.speed) {
-    dominant.push("장거리 편안함형");
-  }
-
-  const uniqueLabels = [...new Set(dominant)];
-  return uniqueLabels.slice(0, 3).join(" / ") || "균형형 라이더";
+function buildPersonaMarkup(profile) {
+  return `
+    <div class="result-title-row">
+      <span class="type-chip">16 Rider Types</span>
+      <span class="score-pill">${profile.typeCode}</span>
+    </div>
+    <strong>${profile.name}</strong>
+    <p>${profile.summary}</p>
+    <div class="tag-list">
+      <span class="tag">추천 결: ${profile.recommendationHint}</span>
+      <span class="tag">질문별 최대 기여도 기준 정규화 적용</span>
+    </div>
+  `;
 }
 
 function getCategoryFamily(category) {
@@ -1929,14 +2192,15 @@ function renderSavedResults() {
           <div>
             <div class="saved-result-meta">
               <span class="pill">${entry.savedAtLabel}</span>
-              <span class="pill">${entry.personaLabel}</span>
-              <span class="score-pill">${entry.topRecommendation.brand} ${entry.topRecommendation.model}</span>
+              <span class="score-pill">${entry.typeCode} · ${entry.personaLabel}</span>
+              <span class="pill">${entry.topRecommendation.brand} ${entry.topRecommendation.model}</span>
             </div>
             <h3>${entry.topRecommendation.brand} ${entry.topRecommendation.model}</h3>
-            <p class="muted">${entry.topRecommendation.category} / ${entry.topRecommendation.priceText}</p>
+            <p class="muted">${entry.topRecommendation.category} / ${entry.topRecommendation.priceText} / 적합도 ${entry.topRecommendation.matchPercent}%</p>
+            <p class="muted">${entry.axisSummary}</p>
             <p class="muted">${entry.selectionSummary}</p>
             <div class="saved-result-tags">
-              ${entry.topThree.map((item) => `<span class="tag">${item.brand} ${item.model}</span>`).join("")}
+              ${entry.topThree.map((item) => `<span class="tag">${item.brand} ${item.model} ${item.matchPercent}%</span>`).join("")}
             </div>
           </div>
           ${getBikeVisualMarkup(entry.topRecommendation.category, "저장된 결과", true)}
@@ -1989,13 +2253,20 @@ function renderDatasetStats() {
 }
 
 function renderResults() {
-  const { totals, personas } = aggregatePreferences();
-  const personaLabel = buildPersonaLabel(personas, totals);
-  const ranked = bikeDatabase
+  const { totals, axisScores } = aggregatePreferences();
+  const riderProfile = buildRiderTypeProfile(axisScores);
+  const scored = bikeDatabase.map((bike) => ({
+    ...bike,
+    score: scoreBike(bike, totals, axisScores),
+    reasons: explainMatch(bike, totals)
+  }));
+  const scores = scored.map((bike) => bike.score);
+  const minScore = Math.min(...scores);
+  const maxScore = Math.max(...scores);
+  const ranked = scored
     .map((bike) => ({
       ...bike,
-      score: scoreBike(bike, totals),
-      reasons: explainMatch(bike, totals)
+      matchPercent: getMatchPercent(bike.score, minScore, maxScore)
     }))
     .sort((a, b) => b.score - a.score)
     .slice(0, 5);
@@ -2005,8 +2276,9 @@ function renderResults() {
   dom.progressLabel.textContent = "분석 완료";
   dom.progressBar.style.width = "100%";
   dom.selectionSummary.textContent = buildSelectionSummary();
-  dom.personaBadge.textContent = `당신의 바이크 성향: ${personaLabel}`;
-  dom.resultSummary.textContent = `총 ${bikeDatabase.length}개 실제 브랜드 모델 중 현재 답변과 가장 잘 맞는 상위 ${ranked.length}개를 추렸습니다.`;
+  dom.personaBadge.innerHTML = buildPersonaMarkup(riderProfile);
+  renderTypeBreakdown(riderProfile);
+  dom.resultSummary.textContent = `총 ${bikeDatabase.length}개 실제 브랜드 모델 중 현재 답변과 가장 잘 맞는 상위 ${ranked.length}개를 추렸습니다. 비율은 질문별 최대 기여도 기준으로 정규화했습니다.`;
   dom.saveStatus.textContent = "원하면 현재 결과를 저장해 나중에 다시 비교할 수 있습니다.";
 
   const [bestMatch, ...others] = ranked;
@@ -2017,17 +2289,21 @@ function renderResults() {
   state.latestResultSnapshot = {
     id: `${Date.now()}`,
     savedAtLabel: new Date().toLocaleString("ko-KR"),
-    personaLabel,
+    typeCode: riderProfile.typeCode,
+    personaLabel: riderProfile.name,
+    axisSummary: riderProfile.axisSummary,
     selectionSummary: buildSelectionSummary(),
     topRecommendation: {
       brand: bestMatch.brand,
       model: bestMatch.model,
       category: bestMatch.category,
-      priceText: bestMatch.priceText
+      priceText: bestMatch.priceText,
+      matchPercent: bestMatch.matchPercent
     },
     topThree: ranked.slice(0, 3).map((bike) => ({
       brand: bike.brand,
-      model: bike.model
+      model: bike.model,
+      matchPercent: bike.matchPercent
     }))
   };
 }
@@ -2045,7 +2321,7 @@ function createBikeCard(bike, featured) {
               <p class="eyebrow">${title}</p>
               <h3>${bike.brand} ${bike.model}</h3>
             </div>
-            <span class="score-pill">매칭 점수 ${Math.round(bike.score)}</span>
+            <span class="score-pill">적합도 ${bike.matchPercent}%</span>
           </div>
           <div class="result-meta">
             <span class="pill">${bike.category}</span>

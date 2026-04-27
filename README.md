@@ -1,6 +1,6 @@
 # BikeMBTI
 
-Static BikeMBTI recommendation site deployed with GitHub Pages.
+Static BikeMBTI recommendation site deployed with GitHub Pages. Now includes 4-axis, 16-type riding personality classification and bike recommendations.
 
 ## Deploy
 

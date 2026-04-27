@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Bike Match MBTI</title>
+  <title>Bike Match 16 Types</title>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -12,10 +12,10 @@
       <div class="hero-layout">
         <div class="hero-copy-panel">
           <p class="eyebrow">Bike Match MBTI</p>
-          <h1>라이딩 취향에 맞는 자전거를 더 생생하게 골라보세요</h1>
+          <h1>16가지 라이딩 성격과 어울리는 자전거를 함께 찾아보세요</h1>
           <p class="hero-copy">
-            실제 브랜드의 대표 자전거 모델을 바탕으로 성향, 용도, 지형, 예산, 관리 스타일을 질문해서
-            나에게 맞는 후보를 추천합니다. 결과는 브라우저에 저장해서 나중에 다시 비교할 수 있습니다.
+            실제 브랜드의 대표 자전거 모델을 바탕으로 4개 축, 16가지 라이딩 타입을 진단합니다.
+            질문별 최대 기여도를 기준으로 퍼센트를 정규화해서 편향을 줄이고, 그 결과에 맞는 자전거를 추천합니다.
           </p>
           <div class="hero-actions">
             <button id="start-button" class="primary-button">질문 시작하기</button>
@@ -27,8 +27,8 @@
               <span>로드부터 폴딩까지 현실적인 후보 추천</span>
             </div>
             <div class="hero-highlight">
-              <strong>성향형 질문 흐름</strong>
-              <span>속도감, 노면, 휴대성, 장거리 취향까지 반영</span>
+              <strong>4개 축 16타입 진단</strong>
+              <span>질문별 편향을 줄인 퍼센트와 타입 코드 제공</span>
             </div>
             <div class="hero-highlight">
               <strong>결과 저장 가능</strong>
@@ -43,9 +43,9 @@
             <p class="eyebrow">Ride Mood</p>
             <h3>오늘의 추천 흐름</h3>
             <ul class="route-list">
-              <li>포장도로 / 그래블 / 트레일 성향 자동 분기</li>
-              <li>실제 브랜드 모델 기반으로 결과 압축</li>
-              <li>이미지 느낌과 설명 태그로 빠른 비교</li>
+              <li>실용-퍼포먼스 / 로드-터레인 4개 축 분석</li>
+              <li>16가지 라이딩 타입과 실제 브랜드 모델을 함께 추천</li>
+              <li>정규화된 퍼센트와 적합도 비율로 빠른 비교</li>
             </ul>
           </div>
         </div>
@@ -83,11 +83,12 @@
         <div class="result-header">
           <div>
             <p class="eyebrow">추천 결과</p>
-            <h2>당신에게 맞는 자전거 TOP 5</h2>
+            <h2>당신의 16타입 성향과 자전거 TOP 5</h2>
           </div>
           <button id="retake-button" class="secondary-button" type="button">다시 진단하기</button>
         </div>
         <div id="persona-badge" class="persona-badge"></div>
+        <div id="type-breakdown" class="type-breakdown"></div>
         <p id="result-summary" class="muted"></p>
         <div class="result-actions">
           <button id="save-result-button" class="primary-button" type="button">현재 결과 저장</button>
@@ -116,9 +117,9 @@
       <div>
         <h3>질문 기준</h3>
         <ul>
-          <li>용도: 출퇴근, 운동, 장거리, 비포장, 적재, 보관성</li>
-          <li>성향: 편안함, 속도감, 공격적인 자세, 관리 난이도</li>
-          <li>현실 조건: 예산, 보관 공간, 휴대성, 악천후 대응</li>
+          <li>4개 축: 실용/퍼포먼스, 로드/터레인, 컴포트/어택, 미니멀/확장</li>
+          <li>질문별 최대 기여도를 기준으로 퍼센트를 정규화해 편향을 완화</li>
+          <li>현실 조건: 예산, 보관 공간, 휴대성, 악천후 대응까지 함께 반영</li>
         </ul>
       </div>
       <div>
